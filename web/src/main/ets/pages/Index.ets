@@ -27,7 +27,7 @@ interface LoadInterceptEvent {
   data: WebResourceRequest;
 }
 
-const HOME_URL: string = 'https://music.163.com/st/webplayer';
+const HOME_URL: string = 'https://music.163.com/m/';
 const SEARCH_URL: string = 'https://music.163.com/#/search';
 const UA_MOBILE: string = 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 ' +
   '(KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36';
@@ -426,11 +426,15 @@ struct Index {
           .domStorageAccess(true)
           .fileAccess(false)
           .javaScriptAccess(true)
+          .mediaPlayGestureAccess(true)
+          .mixedMode(MixedMode.All)
           .darkMode(WebDarkMode.Off)
           .forceDarkAccess(false)
           .onControllerAttached(() => {
             try {
               this.controller.setCustomUserAgent(UA_MOBILE);
+              this.controller.setAudioMuted(false);
+              this.controller.loadUrl(HOME_URL);
             } catch (e) {
               console.error('ua failed');
             }
